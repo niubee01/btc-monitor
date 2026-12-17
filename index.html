@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC 市场异动与周期监控看板</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #121826;
+      --border: #232f46;
+      --text: #e6edf3;
+      --muted: #8b9bb4;
+      --green: #10b981;
+      --red: #ef4444;
+      --amber: #f59e0b;
+      --blue: #3b82f6;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      padding: 16px;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 12px; margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 20px; font-weight: 700; }
+    .sub { font-size: 12px; color: var(--muted); }
+    .btn {
+      background: var(--blue); color: #fff; border: none; border-radius: 8px;
+      padding: 8px 14px; font-size: 13px; cursor: pointer; font-weight: 600;
+    }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .label { font-size: 12px; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+    .val { font-size: 22px; font-weight: 700; }
+    .delta { font-size: 12px; margin-top: 4px; }
+    .up { color: var(--green); }
+    .down { color: var(--red); }
+    .warn { color: var(--amber); }
+    .badge {
+      font-size: 11px; padding: 2px 7px; border-radius: 99px;
+      background: rgba(59,130,246,0.16); color: #93c5fd;
+    }
+    .badge-red { background: rgba(239,68,68,0.18); color: #fca5a5; }
+    .badge-green { background: rgba(16,185,129,0.18); color: #6ee7b7; }
+    .badge-amber { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .bars { display: flex; align-items: flex-end; gap: 6px; height: 110px; margin-top: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+    .bar { width: 100%; border-radius: 4px 4px 0 0; min-height: 4px; }
+    .bar-lbl { font-size: 10px; color: var(--muted); margin-top: 4px; white-space: nowrap; }
+    .links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .links a {
+      font-size: 11px; color: #93c5fd; text-decoration: none;
+      border: 1px solid var(--border); border-radius: 6px; padding: 4px 8px;
+    }
+    .tv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; margin-top: 12px; }
+    .tv-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; height: 220px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .full { margin-bottom: 12px; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>BTC 市场异动与周期监控看板</h1>
+      <div class="sub" id="statusLine">正在加载 data.json...</div>
+    </div>
+    <button class="btn" onclick="loadData()">刷新数据</button>
+  </header>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label"><span>BTC 现货价格</span><span class="badge" id="btcSrc">基准</span></div>
+      <div class="val" id="btcPrice">--</div>
+      <div class="delta" id="btcDelta">--</div>
+    </div>
+    <div class="card">
+      <div class="label"><span>永续资金费率 / OI</span><span class="badge">Binance</span></div>
+      <div class="val" id="frVal">--</div>
+      <div class="delta" id="oiVal">--</div>
+    </div>
+    <div class="card">
+      <div class="label"><span>恐慌贪婪指数</span><span class="badge" id="fgBadge">--</span></div>
+      <div class="val" id="fgVal">--</div>
+      <div class="delta" id="mpVal">链上手续费: --</div>
+    </div>
+    <div class="card">
+      <div class="label"><span>美联储鹰鸽指数 (ocmacro)</span><span class="badge badge-red">偏鹰</span></div>
+      <div class="val">+3.10</div>
+      <div class="delta warn">Polymarket 1月加息25bp: 95.3% · 官员分歧 1.59</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="label"><span>MSTR (Strategy) 财库</span><span class="badge" id="mstrBadge">853,500 BTC</span></div>
+      <div class="val" id="mstrPrice">--</div>
+      <div class="delta" id="mstrPnl">均价 $75,446 · 正在计算浮盈亏...</div>
+      <div class="links">
+        <a href="https://www.strategy.com/" target="_blank">Strategy 官网</a>
+        <a href="https://bitcointreasuries.net/" target="_blank">Bitcoin Treasuries</a>
+        <a href="https://intel.arkm.com/" target="_blank">Arkham Intel</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="label"><span>宏观利率与美元 (Yahoo)</span><span class="badge">自动更新</span></div>
+      <div class="val" id="dxyVal">DXY --</div>
+      <div class="delta" id="us10yVal">10Y 美债: --</div>
+      <div class="note">注：上方为脚本抓取数据；下方提供 TradingView 实时图。</div>
+    </div>
+    <div class="card">
+      <div class="label"><span>稳定币流动性净变化</span><span class="badge badge-amber" id="scBadge">温和回流</span></div>
+      <div class="val" id="scVal">+$680M</div>
+      <div class="delta warn" id="scNote">占总市值比例较小，尚不足以对冲 ETF 流出</div>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="label"><span>美国现货 BTC ETF 日度净流向 ($M)</span><span class="badge" id="etfBadge">Farside</span></div>
+    <div class="delta" id="etfLatest">--</div>
+    <div class="bars" id="etfBars"></div>
+    <div class="links">
+      <a href="https://farside.co.uk/btc/" target="_blank">Farside Investors</a>
+      <a href="https://sosovalue.com/" target="_blank">SoSoValue</a>
+      <a href="https://www.coinglass.com/bitcoin-etf" target="_blank">CoinGlass ETF</a>
+    </div>
+  </div>
+
+  <div class="card full">
+    <div class="label"><span>TradingView 实时行情 (MSTR / DXY / 美债 10Y & 2Y)</span><span class="badge badge-green">实时在线</span></div>
+    <div class="tv-grid">
+      <div class="tv-box">
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"NASDAQ:MSTR","width":"100%","height":"100%","locale":"zh_CN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":true}
+          </script>
+        </div>
+      </div>
+      <div class="tv-box">
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:DXY","width":"100%","height":"100%","locale":"zh_CN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":true}
+          </script>
+        </div>
+      </div>
+      <div class="tv-box">
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:US10Y","width":"100%","height":"100%","locale":"zh_CN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":true}
+          </script>
+        </div>
+      </div>
+      <div class="tv-box">
+        <div class="tradingview-widget-container">
+          <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+          {"symbol":"TVC:US02Y","width":"100%","height":"100%","locale":"zh_CN","dateRange":"1M","colorTheme":"dark","isTransparent":true,"autosize":true}
+          </script>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const FALLBACK = {
+  updated_at_mel: "内置基准 (2026-12)",
+  btc: { price: 43111, change_24h: -3.2, volume_24h: 0, source: "基准" },
+  futures: { funding_rate_pct: 0.0026, open_interest_btc: 785030 },
+  mempool: { fastest_fee: 8, half_hour_fee: 6 },
+  fear_greed: { value: 18, classification: "Extreme Fear" },
+  mstr: { price: 51.97, change_pct: -8.44 },
+  dxy: { price: 106.57, change_pct: 0.8 },
+  us10y: { price: 4.86, change_pct: 0 },
+  etf_flows: {
+    latest: { date: "15 Dec 2026", total_m: -250.8 },
+    recent_days: [
+      { date: "07 Dec", total_m: 214.0 },
+      { date: "08 Dec", total_m: 418.2 },
+      { date: "09 Dec", total_m: 177.1 },
+      { date: "10 Dec", total_m: -41.0 },
+      { date: "11 Dec", total_m: -197.0 },
+      { date: "14 Dec", total_m: -293.1 },
+      { date: "15 Dec", total_m: -250.8 }
+    ]
+  }
+};
+
+function fmtUsd(n) { return "$" + Number(n).toLocaleString("en-US", { maximumFractionDigits: 2 }); }
+
+function render(d, sourceLabel) {
+  document.getElementById("statusLine").textContent = `来源：${sourceLabel} · 更新时间：${d.updated_at_mel || "--"}`;
+  if (d.btc) {
+    document.getElementById("btcPrice").textContent = fmtUsd(d.btc.price);
+    document.getElementById("btcSrc").textContent = d.btc.source || "实时";
+    const c = Number(d.btc.change_24h || 0);
+    const el = document.getElementById("btcDelta");
+    el.textContent = `24h 涨跌：${c >= 0 ? "+" : ""}${c.toFixed(2)}%`;
+    el.className = "delta " + (c >= 0 ? "up" : "down");
+
+    const holdings = 853500;
+    const cost = 75446;
+    const mv = d.btc.price * holdings / 1e9;
+    const pnl = (d.btc.price - cost) * holdings / 1e9;
+    const pnlPct = ((d.btc.price - cost) / cost) * 100;
+    const pEl = document.getElementById("mstrPnl");
+    pEl.textContent = `持仓市值 $${mv.toFixed(2)}B · 浮盈亏 ${pnl >= 0 ? "+" : ""}$${pnl.toFixed(2)}B (${pnlPct.toFixed(1)}%)`;
+    pEl.className = "delta " + (pnl >= 0 ? "up" : "down");
+  }
+  if (d.futures) {
+    document.getElementById("frVal").textContent = `${d.futures.funding_rate_pct}%`;
+    document.getElementById("oiVal").textContent = `未平仓合约：${Number(d.futures.open_interest_btc).toLocaleString()} BTC`;
+  }
+  if (d.fear_greed) {
+    document.getElementById("fgVal").textContent = d.fear_greed.value;
+    document.getElementById("fgBadge").textContent = d.fear_greed.classification;
+  }
+  if (d.mempool) {
+    document.getElementById("mpVal").textContent = `链上手续费：最快 ${d.mempool.fastest_fee} / 30分 ${d.mempool.half_hour_fee} sat/vB`;
+  }
+  if (d.mstr && d.mstr.price != null) {
+    const chg = d.mstr.change_pct != null ? ` (${d.mstr.change_pct >= 0 ? "+" : ""}${d.mstr.change_pct}%)` : "";
+    document.getElementById("mstrPrice").textContent = fmtUsd(d.mstr.price) + chg;
+  }
+  if (d.dxy && d.dxy.price != null) {
+    document.getElementById("dxyVal").textContent = `DXY ${Number(d.dxy.price).toFixed(2)}`;
+  }
+  if (d.us10y && d.us10y.price != null) {
+    document.getElementById("us10yVal").textContent = `10Y 美债收益率：${Number(d.us10y.price).toFixed(2)}%`;
+  }
+  if (d.etf_flows && d.etf_flows.recent_days && d.etf_flows.recent_days.length) {
+    const latest = d.etf_flows.latest || d.etf_flows.recent_days[d.etf_flows.recent_days.length - 1];
+    const lEl = document.getElementById("etfLatest");
+    lEl.textContent = `最新交易日 (${latest.date})：${latest.total_m >= 0 ? "+" : ""}$${latest.total_m}M`;
+    lEl.className = "delta " + (latest.total_m >= 0 ? "up" : "down");
+
+    const maxAbs = Math.max(...d.etf_flows.recent_days.map(x => Math.abs(x.total_m)), 1);
+    document.getElementById("etfBars").innerHTML = d.etf_flows.recent_days.map(x => {
+      const h = Math.max(8, Math.round((Math.abs(x.total_m) / maxAbs) * 84));
+      const bg = x.total_m >= 0 ? "#10b981" : "#ef4444";
+      const lbl = x.date.replace(" 2026", "");
+      return `<div class="bar-col" title="${x.date}: $${x.total_m}M"><div class="bar" style="height:${h}px;background:${bg}"></div><div class="bar-lbl">${lbl}</div></div>`;
+    }).join("");
+  }
+}
+
+async function loadData() {
+  try {
+    const r = await fetch("./data.json?t=" + Date.now());
+    if (!r.ok) throw new Error("no data.json");
+    const d = await r.json();
+    render({ ...FALLBACK, ...d }, "GitHub 自动更新 data.json");
+  } catch (e) {
+    render(FALLBACK, "内置基准（待首次运行 Actions）");
+  }
+}
+loadData();
+</script>
+</body>
+</html>
