@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-18 04:30:51 AEDT",
+  "updated_at_mel": "2026-12-18 08:42:11 AEDT",
   "status": {
     "btc": "ok",
     "futures": "error: 451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
@@ -11,14 +11,14 @@
     "etf_flows": "ok"
   },
   "btc": {
-    "price": 46189.0,
-    "change_24h": 7.66,
-    "volume_24h": 32776371017.48,
+    "price": 45848.0,
+    "change_24h": 4.17,
+    "volume_24h": 30050292365.06,
     "source": "coingecko"
   },
   "futures": {},
   "mempool": {
-    "fastest_fee": 2,
+    "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
@@ -27,16 +27,16 @@
     "classification": "Extreme Fear"
   },
   "mstr": {
-    "price": 58.86,
-    "change_pct": -8.5
+    "price": 58.8,
+    "change_pct": -8.6
   },
   "dxy": {
-    "price": 106.19,
-    "change_pct": 0.25
+    "price": 106.06,
+    "change_pct": 0.13
   },
   "us10y": {
-    "price": 4.98,
-    "change_pct": 1.93
+    "price": 4.97,
+    "change_pct": 1.8
   },
   "etf_flows": {
     "recent_days": [
