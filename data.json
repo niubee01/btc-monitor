@@ -1,9 +1,9 @@
 {
-  "updated_at_utc": "2026-12-17T10:06:17.569232+00:00",
-  "updated_at_mel": "2026-12-17 21:06 AEDT",
+  "updated_at_utc": "2026-12-17T11:43:03.808645+00:00",
+  "updated_at_mel": "2026-12-17 22:43 AEDT",
   "status": {
     "btc": "ok",
-    "futures": "ok",
+    "futures": "error: HTTPError",
     "mempool": "ok",
     "fear_greed": "ok",
     "mstr": "ok",
@@ -12,19 +12,14 @@
     "etf_flows": "ok"
   },
   "btc": {
-    "price": 44970,
-    "change_24h": 2.74,
-    "volume_24h": 32428376994.0,
+    "price": 45680,
+    "change_24h": 4.02,
+    "volume_24h": 34056067803.0,
     "source": "coingecko"
-  },
-  "futures": {
-    "funding_rate_pct": 0.007,
-    "mark_price": 45096.85,
-    "open_interest_btc": 113650.56
   },
   "mempool": {
     "fastest_fee": 3,
-    "half_hour_fee": 1,
+    "half_hour_fee": 3,
     "economy_fee": 1
   },
   "fear_greed": {
@@ -38,8 +33,8 @@
   },
   "dxy": {
     "symbol": "DX-Y.NYB",
-    "price": 106.28,
-    "change_pct": 0.34
+    "price": 106.29,
+    "change_pct": 0.35
   },
   "us10y": {
     "symbol": "^TNX",
@@ -78,7 +73,7 @@
       },
       {
         "date": "14 Dec 2026",
-        "total_m": -289.0
+        "total_m": -293.2
       },
       {
         "date": "15 Dec 2026",
