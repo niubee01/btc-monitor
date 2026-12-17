@@ -1,9 +1,8 @@
 {
-  "updated_at_utc": "2026-12-17T12:00:08.011372+00:00",
-  "updated_at_mel": "2026-12-17 23:00 AEDT",
+  "updated_at_mel": "2026-12-18 00:08:16 AEDT",
   "status": {
     "btc": "ok",
-    "futures": "error: HTTPError",
+    "futures": "error: 451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
     "mempool": "ok",
     "fear_greed": "ok",
     "mstr": "ok",
@@ -12,81 +11,75 @@
     "etf_flows": "ok"
   },
   "btc": {
-    "price": 45699,
-    "change_24h": 4.02,
-    "volume_24h": 34181299669.0,
+    "price": 45570.0,
+    "change_24h": 3.62,
+    "volume_24h": 34465821749.17,
     "source": "coingecko"
   },
+  "futures": {},
   "mempool": {
-    "fastest_fee": 4,
+    "fastest_fee": 3,
     "half_hour_fee": 3,
-    "economy_fee": 2
+    "economy_fee": 1
   },
   "fear_greed": {
     "value": 8,
     "classification": "Extreme Fear"
   },
   "mstr": {
-    "symbol": "MSTR",
     "price": 53.63,
     "change_pct": -23.5
   },
   "dxy": {
-    "symbol": "DX-Y.NYB",
-    "price": 106.275,
-    "change_pct": 0.34
+    "price": 106.1,
+    "change_pct": 0.17
   },
   "us10y": {
-    "symbol": "^TNX",
-    "price": 4.895,
+    "price": 4.89,
     "change_pct": -0.69
   },
   "etf_flows": {
     "recent_days": [
       {
-        "date": "04 Dec 2026",
-        "total_m": -535.7
-      },
-      {
-        "date": "07 Dec 2026",
-        "total_m": 214.0
-      },
-      {
-        "date": "08 Dec 2026",
-        "total_m": 418.2
-      },
-      {
         "date": "09 Dec 2026",
-        "total_m": 177.1
+        "total_m": 177.1,
+        "pending": false
       },
       {
         "date": "10 Dec 2026",
-        "total_m": -40.8
+        "total_m": -40.8,
+        "pending": false
       },
       {
         "date": "11 Dec 2026",
-        "total_m": -197.2
+        "total_m": -197.2,
+        "pending": false
       },
       {
         "date": "14 Dec 2026",
-        "total_m": -293.2
+        "total_m": -293.2,
+        "pending": false
       },
       {
         "date": "15 Dec 2026",
-        "total_m": -250.8
+        "total_m": -250.8,
+        "pending": false
       },
       {
         "date": "16 Dec 2026",
-        "total_m": -281.6
+        "total_m": -281.6,
+        "pending": false
       },
       {
         "date": "17 Dec 2026",
-        "total_m": 0.0
+        "total_m": 0.0,
+        "pending": false
       }
     ],
     "latest": {
       "date": "17 Dec 2026",
-      "total_m": 0.0
+      "total_m": 0.0,
+      "pending": false
     }
   }
 }
