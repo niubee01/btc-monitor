@@ -199,6 +199,163 @@ def fetch_farside_etf(limit: int = 7) -> Dict[str, Any]:
     return parse_farside_etf_html(resp.text, limit=limit)
 
 
+
+# ---------------------------------------------------------------------------
+# 官方 2027 宏观高波动事件基准日程 (UTC, 已按美国 2027 夏令时 03-14 ~ 11-07 精确换算)
+# 来源: Federal Reserve (2026-11-12 修订版, 10月为策略会议无决议, 12月无会议),
+#       BLS (CPI / Employment Situation), Bank of Japan (MPM Schedule)
+# ---------------------------------------------------------------------------
+OFFICIAL_2027_MACRO_EVENTS: List[Dict[str, str]] = [
+    # US NFP (非农就业, 08:30 ET)
+    {"id": "nfp-2027-01-08", "name": "美国 12月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-01-08T13:30:00Z"},
+    {"id": "nfp-2027-02-05", "name": "美国 1月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-02-05T13:30:00Z"},
+    {"id": "nfp-2027-03-05", "name": "美国 2月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-03-05T13:30:00Z"},
+    {"id": "nfp-2027-04-02", "name": "美国 3月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-04-02T12:30:00Z"},
+    {"id": "nfp-2027-05-07", "name": "美国 4月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-05-07T12:30:00Z"},
+    {"id": "nfp-2027-06-04", "name": "美国 5月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-06-04T12:30:00Z"},
+    {"id": "nfp-2027-07-02", "name": "美国 6月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-07-02T12:30:00Z"},
+    {"id": "nfp-2027-08-06", "name": "美国 7月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-08-06T12:30:00Z"},
+    {"id": "nfp-2027-09-03", "name": "美国 8月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-09-03T12:30:00Z"},
+    {"id": "nfp-2027-10-08", "name": "美国 9月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-10-08T12:30:00Z"},
+    {"id": "nfp-2027-11-05", "name": "美国 10月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-11-05T12:30:00Z"},
+    {"id": "nfp-2027-12-03", "name": "美国 11月非农就业 (NFP)", "short_name": "美国非农 NFP", "category": "NFP", "country": "US", "datetime_utc": "2027-12-03T13:30:00Z"},
+    # US CPI (消费者物价指数, 08:30 ET)
+    {"id": "cpi-2027-01-13", "name": "美国 12月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-01-13T13:30:00Z"},
+    {"id": "cpi-2027-02-11", "name": "美国 1月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-02-11T13:30:00Z"},
+    {"id": "cpi-2027-03-10", "name": "美国 2月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-03-10T13:30:00Z"},
+    {"id": "cpi-2027-04-13", "name": "美国 3月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-04-13T12:30:00Z"},
+    {"id": "cpi-2027-05-12", "name": "美国 4月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-05-12T12:30:00Z"},
+    {"id": "cpi-2027-06-10", "name": "美国 5月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-06-10T12:30:00Z"},
+    {"id": "cpi-2027-07-14", "name": "美国 6月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-07-14T12:30:00Z"},
+    {"id": "cpi-2027-08-11", "name": "美国 7月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-08-11T12:30:00Z"},
+    {"id": "cpi-2027-09-14", "name": "美国 8月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-09-14T12:30:00Z"},
+    {"id": "cpi-2027-10-14", "name": "美国 9月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-10-14T12:30:00Z"},
+    {"id": "cpi-2027-11-10", "name": "美国 10月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-11-10T13:30:00Z"},
+    {"id": "cpi-2027-12-10", "name": "美国 11月 CPI 通胀数据", "short_name": "美国 CPI", "category": "CPI", "country": "US", "datetime_utc": "2027-12-10T13:30:00Z"},
+    # FOMC 利率决议 (14:00 ET, 含 SEP 标注)
+    {"id": "fomc-2027-01-27", "name": "美联储 FOMC 利率决议", "short_name": "FOMC 议息", "category": "FOMC", "country": "US", "datetime_utc": "2027-01-27T19:00:00Z"},
+    {"id": "fomc-2027-03-17", "name": "美联储 FOMC 决议 + 点阵图", "short_name": "FOMC + SEP", "category": "FOMC", "country": "US", "datetime_utc": "2027-03-17T18:00:00Z"},
+    {"id": "fomc-2027-04-28", "name": "美联储 FOMC 利率决议", "short_name": "FOMC 议息", "category": "FOMC", "country": "US", "datetime_utc": "2027-04-28T18:00:00Z"},
+    {"id": "fomc-2027-06-09", "name": "美联储 FOMC 决议 + 点阵图", "short_name": "FOMC + SEP", "category": "FOMC", "country": "US", "datetime_utc": "2027-06-09T18:00:00Z"},
+    {"id": "fomc-2027-07-28", "name": "美联储 FOMC 利率决议", "short_name": "FOMC 议息", "category": "FOMC", "country": "US", "datetime_utc": "2027-07-28T18:00:00Z"},
+    {"id": "fomc-2027-09-15", "name": "美联储 FOMC 决议 + 点阵图", "short_name": "FOMC + SEP", "category": "FOMC", "country": "US", "datetime_utc": "2027-09-15T18:00:00Z"},
+    {"id": "fomc-2027-11-17", "name": "美联储 FOMC 决议 + 点阵图", "short_name": "FOMC + SEP", "category": "FOMC", "country": "US", "datetime_utc": "2027-11-17T19:00:00Z"},
+    # Bank of Japan 货币政策会议决议 (~03:00 UTC)
+    {"id": "boj-2027-01-22", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-01-22T03:00:00Z"},
+    {"id": "boj-2027-03-18", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-03-18T03:00:00Z"},
+    {"id": "boj-2027-04-28", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-04-28T03:00:00Z"},
+    {"id": "boj-2027-06-11", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-06-11T03:00:00Z"},
+    {"id": "boj-2027-07-22", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-07-22T03:00:00Z"},
+    {"id": "boj-2027-09-22", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-09-22T03:00:00Z"},
+    {"id": "boj-2027-10-29", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-10-29T03:00:00Z"},
+    {"id": "boj-2027-12-17", "name": "日本央行 BoJ 利率决议", "short_name": "BoJ 决议", "category": "BoJ", "country": "JP", "datetime_utc": "2027-12-17T03:00:00Z"},
+]
+
+
+def _parse_iso_utc(s: str) -> dt.datetime:
+    return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
+
+
+def _fetch_forexfactory_high_events() -> List[Dict[str, Any]]:
+    """尝试从 ForexFactory 公开 JSON 补充近期 USD/JPY 高重要性事件；失败时静默降级。"""
+    urls = [
+        "https://nfs.faireconomy.media/ff_calendar_thisweek.json",
+        "https://nfs.faireconomy.media/ff_calendar_nextweek.json",
+    ]
+    out: List[Dict[str, Any]] = []
+    for url in urls:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=6)
+            if resp.status_code != 200:
+                continue
+            items = resp.json()
+            if not isinstance(items, list):
+                continue
+            for it in items:
+                if str(it.get("impact", "")).lower() != "high":
+                    continue
+                cur = str(it.get("country", "")).upper()
+                if cur not in {"USD", "JPY"}:
+                    continue
+                title = str(it.get("title", "")).strip()
+                raw_date = str(it.get("date", "")).strip()
+                if not title or not raw_date:
+                    continue
+                try:
+                    ev_dt = _parse_iso_utc(raw_date)
+                except Exception:
+                    continue
+                tl = title.lower()
+                if "fomc" in tl or "federal funds" in tl:
+                    cat = "FOMC"
+                elif "cpi" in tl:
+                    cat = "CPI"
+                elif "non-farm" in tl or "nonfarm" in tl or "employment" in tl:
+                    cat = "NFP"
+                elif "boj" in tl or "bank of japan" in tl or "monetary policy statement" in tl:
+                    cat = "BoJ"
+                elif "ppi" in tl:
+                    cat = "PPI"
+                elif "pce" in tl:
+                    cat = "PCE"
+                else:
+                    cat = "MACRO"
+                country = "US" if cur == "USD" else "JP"
+                ev_id = f"ff-{country.lower()}-{cat.lower()}-{ev_dt.strftime('%Y%m%d%H%M')}"
+                out.append(
+                    {
+                        "id": ev_id,
+                        "name": title,
+                        "short_name": title[:16],
+                        "category": cat,
+                        "country": country,
+                        "datetime_utc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
+                        "impact": "high",
+                        "source": "forexfactory",
+                    }
+                )
+        except Exception:
+            continue
+    return out
+
+
+def fetch_macro_events(limit: int = 6, now_utc: Optional[dt.datetime] = None) -> List[Dict[str, Any]]:
+    """合并官方 2027 日程与 ForexFactory 近期高影响事件，过滤已结束 >2 小时事件并按时间排序。"""
+    now = now_utc or dt.datetime.now(dt.timezone.utc)
+    cutoff = now - dt.timedelta(hours=2)
+
+    combined: List[Dict[str, Any]] = [
+        {**ev, "impact": "high", "source": "official_2027"}
+        for ev in OFFICIAL_2027_MACRO_EVENTS
+    ]
+    ff_events = _fetch_forexfactory_high_events()
+
+    # 去重：若同日同国家同类别已在官方 2027 日程中，优先保留官方中文命名
+    seen_keys = set()
+    for ev in combined:
+        day = ev["datetime_utc"][:10]
+        seen_keys.add((ev["country"], ev["category"], day))
+
+    for ev in ff_events:
+        day = ev["datetime_utc"][:10]
+        key = (ev["country"], ev["category"], day)
+        if key not in seen_keys:
+            combined.append(ev)
+            seen_keys.add(key)
+
+    upcoming = []
+    for ev in combined:
+        try:
+            ev_dt = _parse_iso_utc(ev["datetime_utc"])
+        except Exception:
+            continue
+        if ev_dt >= cutoff:
+            upcoming.append((ev_dt, ev))
+
+    upcoming.sort(key=lambda pair: pair[0])
+    return [ev for _, ev in upcoming[:limit]]
+
+
 def main() -> None:
     prev = load_existing_data("data.json")
     now_utc = dt.datetime.now(dt.timezone.utc)
@@ -215,6 +372,7 @@ def main() -> None:
         "dxy": dict(prev.get("dxy", {})),
         "us10y": dict(prev.get("us10y", {})),
         "etf_flows": dict(prev.get("etf_flows", {})),
+        "macro_events": list(prev.get("macro_events", [])),
     }
 
     jobs = [
@@ -226,6 +384,7 @@ def main() -> None:
         ("dxy", lambda: fetch_yahoo_quote("DX-Y.NYB")),
         ("us10y", lambda: fetch_yahoo_quote("^TNX")),
         ("etf_flows", lambda: fetch_farside_etf(limit=7)),
+        ("macro_events", lambda: fetch_macro_events(limit=6, now_utc=now_utc)),
     ]
 
     for key, fn in jobs:
