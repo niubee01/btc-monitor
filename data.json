@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-19 22:21:55 AEDT",
+  "updated_at_mel": "2026-12-20 03:24:02 AEDT",
   "status": {
     "btc": "ok",
     "futures": "error: 451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
@@ -12,9 +12,9 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 47147.0,
-    "change_24h": 5.76,
-    "volume_24h": 28558161755.81,
+    "price": 47185.0,
+    "change_24h": 4.28,
+    "volume_24h": 23711448189.42,
     "source": "coingecko"
   },
   "futures": {},
