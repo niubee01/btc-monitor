@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-20 14:12:33 AEDT",
+  "updated_at_mel": "2026-12-20 22:28:45 AEDT",
   "status": {
     "btc": "ok",
     "futures": "error: 451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
@@ -12,9 +12,9 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 46246.0,
-    "change_24h": -1.09,
-    "volume_24h": 16093456820.08,
+    "price": 46490.0,
+    "change_24h": -1.49,
+    "volume_24h": 14545433625.42,
     "source": "coingecko"
   },
   "futures": {},
@@ -33,7 +33,7 @@
   },
   "dxy": {
     "price": 106.44,
-    "change_pct": 0.49
+    "change_pct": 0.68
   },
   "us10y": {
     "price": 4.98,
@@ -85,6 +85,36 @@
   },
   "macro_events": [
     {
+      "id": "ff-us-pce-202612231330",
+      "name": "Core PCE Price Index m/m",
+      "short_name": "Core PCE Price I",
+      "category": "PCE",
+      "country": "US",
+      "datetime_utc": "2026-12-23T13:30:00Z",
+      "impact": "high",
+      "source": "forexfactory"
+    },
+    {
+      "id": "ff-us-macro-202612231330",
+      "name": "Final GDP q/q",
+      "short_name": "Final GDP q/q",
+      "category": "MACRO",
+      "country": "US",
+      "datetime_utc": "2026-12-23T13:30:00Z",
+      "impact": "high",
+      "source": "forexfactory"
+    },
+    {
+      "id": "ff-jp-boj-202612240105",
+      "name": "BOJ Gov Ueda Speaks",
+      "short_name": "BOJ Gov Ueda Spe",
+      "category": "BoJ",
+      "country": "JP",
+      "datetime_utc": "2026-12-24T01:05:00Z",
+      "impact": "high",
+      "source": "forexfactory"
+    },
+    {
       "id": "nfp-2027-01-08",
       "name": "美国 12月非农就业 (NFP)",
       "short_name": "美国非农 NFP",
@@ -111,36 +141,6 @@
       "category": "BoJ",
       "country": "JP",
       "datetime_utc": "2027-01-22T03:00:00Z",
-      "impact": "high",
-      "source": "official_2027"
-    },
-    {
-      "id": "fomc-2027-01-27",
-      "name": "美联储 FOMC 利率决议",
-      "short_name": "FOMC 议息",
-      "category": "FOMC",
-      "country": "US",
-      "datetime_utc": "2027-01-27T19:00:00Z",
-      "impact": "high",
-      "source": "official_2027"
-    },
-    {
-      "id": "nfp-2027-02-05",
-      "name": "美国 1月非农就业 (NFP)",
-      "short_name": "美国非农 NFP",
-      "category": "NFP",
-      "country": "US",
-      "datetime_utc": "2027-02-05T13:30:00Z",
-      "impact": "high",
-      "source": "official_2027"
-    },
-    {
-      "id": "cpi-2027-02-11",
-      "name": "美国 1月 CPI 通胀数据",
-      "short_name": "美国 CPI",
-      "category": "CPI",
-      "country": "US",
-      "datetime_utc": "2027-02-11T13:30:00Z",
       "impact": "high",
       "source": "official_2027"
     }
