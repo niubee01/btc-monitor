@@ -1,8 +1,8 @@
 {
-  "updated_at_mel": "2026-12-22 11:29:08 AEDT",
+  "updated_at_mel": "2026-12-22 12:18:07 AEDT",
   "status": {
     "btc": "ok",
-    "futures": "error: 451 Client Error:  for url: https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT",
+    "futures": "ok",
     "mempool": "ok",
     "fear_greed": "ok",
     "mstr": "ok",
@@ -12,15 +12,22 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 44982.0,
-    "change_24h": -2.67,
-    "volume_24h": 22516260995.02,
+    "price": 44917.0,
+    "change_24h": -2.1,
+    "volume_24h": 22316102861.11,
     "source": "coingecko"
   },
-  "futures": {},
+  "futures": {
+    "funding_rate": 3e-06,
+    "funding_rate_pct": 0.0003,
+    "open_interest_btc": 31401.27,
+    "open_interest_usd": 1409895226.2,
+    "oi_change_24h": null,
+    "source": "okx"
+  },
   "mempool": {
     "fastest_fee": 2,
-    "half_hour_fee": 2,
+    "half_hour_fee": 1,
     "economy_fee": 1
   },
   "fear_greed": {
@@ -32,12 +39,13 @@
     "change_pct": -1.81
   },
   "dxy": {
-    "price": 106.14,
-    "change_pct": -0.45
+    "price": 106.2,
+    "change_pct": -0.4
   },
   "us10y": {
     "price": 5.01,
-    "change_pct": 3.53
+    "change_pct": 3.53,
+    "change_bps": 17.1
   },
   "etf_flows": {
     "recent_days": [
@@ -87,7 +95,7 @@
     {
       "id": "ff-us-pce-202612231330",
       "name": "Core PCE Price Index m/m",
-      "short_name": "Core PCE Price I",
+      "short_name": "美国核心 PCE",
       "category": "PCE",
       "country": "US",
       "datetime_utc": "2026-12-23T13:30:00Z",
@@ -97,7 +105,7 @@
     {
       "id": "ff-us-macro-202612231330",
       "name": "Final GDP q/q",
-      "short_name": "Final GDP q/q",
+      "short_name": "美国 GDP 终值",
       "category": "MACRO",
       "country": "US",
       "datetime_utc": "2026-12-23T13:30:00Z",
@@ -107,7 +115,7 @@
     {
       "id": "ff-jp-boj-202612240105",
       "name": "BOJ Gov Ueda Speaks",
-      "short_name": "BOJ Gov Ueda Spe",
+      "short_name": "植田和男讲话",
       "category": "BoJ",
       "country": "JP",
       "datetime_utc": "2026-12-24T01:05:00Z",
