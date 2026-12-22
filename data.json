@@ -1,9 +1,10 @@
 {
-  "updated_at_mel": "2026-12-22 12:58:55 AEDT",
+  "updated_at_mel": "2026-12-22 13:10:44 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
     "mempool": "ok",
+    "oi_total": "ok",
     "fear_greed": "ok",
     "mstr": "ok",
     "dxy": "ok",
@@ -12,20 +13,21 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 44978.0,
-    "change_24h": -2.29,
-    "volume_24h": 22444023432.27,
+    "price": 45014.0,
+    "change_24h": -2.14,
+    "volume_24h": 22374815813.5,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 1.9e-05,
-    "funding_rate_pct": 0.0019,
-    "open_interest_btc": 31476.81,
-    "open_interest_usd": 1415112178.91,
+    "funding_rate": 2e-05,
+    "funding_rate_pct": 0.002,
+    "open_interest_btc": 31521.81,
+    "open_interest_usd": 1420114225.7,
     "oi_change_24h": null,
     "source": "okx"
   },
   "mempool": {
+    "count": 91800,
     "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
@@ -39,8 +41,8 @@
     "change_pct": -1.98
   },
   "dxy": {
-    "price": 106.24,
-    "change_pct": -0.05
+    "price": 106.26,
+    "change_pct": -0.02
   },
   "us10y": {
     "price": 5.01,
@@ -81,14 +83,14 @@
       },
       {
         "date": "21 Dec 2026",
-        "total_m": -91.1,
-        "pending": false
+        "total_m": -114.6,
+        "pending": true
       }
     ],
     "latest": {
       "date": "21 Dec 2026",
-      "total_m": -91.1,
-      "pending": false
+      "total_m": -114.6,
+      "pending": true
     }
   },
   "macro_events": [
@@ -152,5 +154,17 @@
       "impact": "high",
       "source": "official_2027"
     }
-  ]
+  ],
+  "oi_total": {
+    "usd": 34586006297.66,
+    "change_24h": null,
+    "count": 34,
+    "history": [
+      {
+        "t": 1797905445,
+        "usd": 34586006297.66
+      }
+    ],
+    "source": "coingecko"
+  }
 }
