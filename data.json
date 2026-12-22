@@ -1,9 +1,9 @@
 {
-  "updated_at_mel": "2026-12-22 13:21:17 AEDT",
+  "updated_at_mel": "2026-12-22 13:50:58 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
-    "mempool": "ok",
+    "mempool": "error: HTTPSConnectionPool(host='mempool.space', port=443): Max retries exceeded with url: /api/v1/fees/recommended (Caused by NewConnectionError(\"HTTPSConnection(host='mempool.space', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
     "oi_total": "ok",
     "fear_greed": "ok",
     "mstr": "ok",
@@ -14,16 +14,16 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 45075.0,
-    "change_24h": -2.33,
-    "volume_24h": 22306670835.31,
+    "price": 45435.0,
+    "change_24h": -0.72,
+    "volume_24h": 22796599229.23,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 2.2e-05,
-    "funding_rate_pct": 0.0022,
-    "open_interest_btc": 31520.9,
-    "open_interest_usd": 1421620733.31,
+    "funding_rate": 2.5e-05,
+    "funding_rate_pct": 0.0025,
+    "open_interest_btc": 31558.03,
+    "open_interest_usd": 1435012983.56,
     "oi_change_24h": null,
     "source": "okx"
   },
@@ -42,7 +42,7 @@
     "change_pct": -1.98
   },
   "dxy": {
-    "price": 106.25,
+    "price": 106.26,
     "change_pct": -0.03
   },
   "us10y": {
@@ -157,7 +157,7 @@
     }
   ],
   "oi_total": {
-    "usd": 34625755102.95,
+    "usd": 34739535755.77,
     "change_24h": null,
     "count": 34,
     "history": [
@@ -168,6 +168,10 @@
       {
         "t": 1797906078,
         "usd": 34625755102.95
+      },
+      {
+        "t": 1797907979,
+        "usd": 34739535755.77
       }
     ],
     "source": "coingecko"
