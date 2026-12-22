@@ -1,35 +1,35 @@
 {
-  "updated_at_mel": "2026-12-22 14:53:48 AEDT",
+  "updated_at_mel": "2026-12-22 15:07:07 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
     "mempool": "ok",
-    "oi_total": "ok",
+    "oi_total": "error: 429 Client Error: Too Many Requests for url: https://api.coingecko.com/api/v3/derivatives",
     "fear_greed": "ok",
     "mstr": "ok",
-    "mstr_treasury": "ok",
+    "mstr_treasury": "error: 429 Client Error: Too Many Requests for url: https://api.coingecko.com/api/v3/companies/public_treasury/bitcoin",
     "dxy": "ok",
     "us10y": "ok",
     "etf_flows": "ok",
     "macro_events": "ok"
   },
   "btc": {
-    "price": 45779.0,
-    "change_24h": 0.54,
-    "volume_24h": 23353652286.45,
+    "price": 45738.0,
+    "change_24h": 0.39,
+    "volume_24h": 23317416864.4,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 2.5e-05,
-    "funding_rate_pct": 0.0025,
-    "open_interest_btc": 31169.21,
-    "open_interest_usd": 1429572773.11,
+    "funding_rate": 2.3e-05,
+    "funding_rate_pct": 0.0023,
+    "open_interest_btc": 31246.99,
+    "open_interest_usd": 1430355740.54,
     "oi_change_24h": null,
     "source": "okx"
   },
   "mempool": {
-    "count": 96671,
-    "fastest_fee": 3,
+    "count": 97965,
+    "fastest_fee": 5,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
@@ -42,8 +42,8 @@
     "change_pct": -1.98
   },
   "dxy": {
-    "price": 106.3,
-    "change_pct": 0.0
+    "price": 106.26,
+    "change_pct": -0.03
   },
   "us10y": {
     "price": 5.01,
