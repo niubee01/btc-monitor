@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-22 15:42:10 AEDT",
+  "updated_at_mel": "2026-12-22 16:08:16 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -14,23 +14,23 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 45612.0,
-    "change_24h": 0.19,
-    "volume_24h": 23335105564.57,
+    "price": 45553.0,
+    "change_24h": -0.14,
+    "volume_24h": 23213031819.56,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 1.9e-05,
-    "funding_rate_pct": 0.0019,
-    "open_interest_btc": 31496.3,
-    "open_interest_usd": 1437969894.02,
+    "funding_rate": 2.2e-05,
+    "funding_rate_pct": 0.0022,
+    "open_interest_btc": 31473.33,
+    "open_interest_usd": 1435130475.57,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0019
+    "okx_funding_pct": 0.0022
   },
   "mempool": {
-    "count": 98868,
-    "fastest_fee": 4,
+    "count": 98371,
+    "fastest_fee": 3,
     "half_hour_fee": 3,
     "economy_fee": 1
   },
@@ -43,8 +43,8 @@
     "change_pct": -1.98
   },
   "dxy": {
-    "price": 106.25,
-    "change_pct": -0.04
+    "price": 106.26,
+    "change_pct": -0.03
   },
   "us10y": {
     "price": 5.01,
@@ -57,50 +57,74 @@
         "date": "11 Dec 2026",
         "total_m": -197.2,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "14 Dec 2026",
         "total_m": -293.2,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "15 Dec 2026",
         "total_m": -250.8,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "16 Dec 2026",
         "total_m": -281.6,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "17 Dec 2026",
         "total_m": -89.4,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "18 Dec 2026",
         "total_m": 12.6,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       },
       {
         "date": "21 Dec 2026",
-        "total_m": -114.6,
+        "total_m": -216.6,
         "pending": false,
-        "missing_count": 0
+        "missing_count": 0,
+        "dash_count": 0,
+        "ibit_pending": false,
+        "pending_note": null
       }
     ],
     "latest": {
       "date": "21 Dec 2026",
-      "total_m": -114.6,
+      "total_m": -216.6,
       "pending": false,
-      "missing_count": 0
+      "missing_count": 0,
+      "dash_count": 0,
+      "ibit_pending": false,
+      "pending_note": null
     }
   },
   "macro_events": [
@@ -166,7 +190,7 @@
     }
   ],
   "oi_total": {
-    "usd": 32066320953.0,
+    "usd": 32024280573.49,
     "change_24h": null,
     "count": 34,
     "history": [
@@ -194,6 +218,11 @@
       {
         "t": 1797914531,
         "usd": 32066320953.0,
+        "count": 34
+      },
+      {
+        "t": 1797916097,
+        "usd": 32024280573.49,
         "count": 34
       }
     ],
