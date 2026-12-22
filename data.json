@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-22 16:08:16 AEDT",
+  "updated_at_mel": "2026-12-22 22:30:18 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -14,24 +14,24 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 45553.0,
-    "change_24h": -0.14,
-    "volume_24h": 23213031819.56,
+    "price": 45508.0,
+    "change_24h": 0.96,
+    "volume_24h": 24220148286.81,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 2.2e-05,
-    "funding_rate_pct": 0.0022,
-    "open_interest_btc": 31473.33,
-    "open_interest_usd": 1435130475.57,
+    "funding_rate": 4.8e-05,
+    "funding_rate_pct": 0.0048,
+    "open_interest_btc": 31676.55,
+    "open_interest_usd": 1441603044.62,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0022
+    "okx_funding_pct": 0.0048
   },
   "mempool": {
-    "count": 98371,
-    "fastest_fee": 3,
-    "half_hour_fee": 3,
+    "count": 90260,
+    "fastest_fee": 1,
+    "half_hour_fee": 1,
     "economy_fee": 1
   },
   "fear_greed": {
@@ -43,8 +43,8 @@
     "change_pct": -1.98
   },
   "dxy": {
-    "price": 106.26,
-    "change_pct": -0.03
+    "price": 106.15,
+    "change_pct": -0.01
   },
   "us10y": {
     "price": 5.01,
@@ -190,7 +190,7 @@
     }
   ],
   "oi_total": {
-    "usd": 32024280573.49,
+    "usd": 30948483721.97,
     "change_24h": null,
     "count": 34,
     "history": [
@@ -223,6 +223,11 @@
       {
         "t": 1797916097,
         "usd": 32024280573.49,
+        "count": 34
+      },
+      {
+        "t": 1797939020,
+        "usd": 30948483721.97,
         "count": 34
       }
     ],
