@@ -1,3 +1,4 @@
+```python
 #!/usr/bin/env python3
 """
 BTC 市场异动与周期监控看板 — 自动数据抓取脚本 (v2)
@@ -75,13 +76,57 @@ def fetch_btc_spot() -> Dict[str, Any]:
     }
 
 
-def fetch_futures() -> Dict[str, Any]:
-    prem = get_json("https://fapi.binance.com/fapi/v1/premiumIndex?symbol=BTCUSDT")
-    oi = get_json("https://fapi.binance.com/fapi/v1/openInterest?symbol=BTCUSDT")
-    return {
-        "funding_rate_pct": round(float(prem["lastFundingRate"]) * 100.0, 4),
-        "open_interest_btc": round(float(oi["openInterest"]), 2),
-    }
+def fetch_futures(btc_price: Optional[float] = None) -> Dict[str, Any]:
+    """优先使用 OKX 公开接口（避免 Binance US 451 地区限制），Bybit 作为兜底。"""
+    errors: List[str] = []
+
+    # 1. OKX public API (BTC-USDT-SWAP)
+    try:
+        fr_resp = get_json("https://www.okx.com/api/v5/public/funding-rate?instId=BTC-USDT-SWAP")
+        oi_resp = get_json("https://www.okx.com/api/v5/public/open-interest?instId=BTC-USDT-SWAP")
+        fr_row = (fr_resp.get("data") or [{}])[0]
+        oi_row = (oi_resp.get("data") or [{}])[0]
+        funding_dec = float(fr_row["fundingRate"])
+        oi_btc = float(oi_row["oiCcy"])
+        raw_oi_usd = oi_row.get("oiUsd")
+        oi_usd: Optional[float] = None
+        if raw_oi_usd not in (None, ""):
+            oi_usd = round(float(raw_oi_usd), 2)
+        elif btc_price and btc_price > 0:
+            oi_usd = round(oi_btc * btc_price, 2)
+        return {
+            "funding_rate": round(funding_dec, 6),
+            "funding_rate_pct": round(funding_dec * 100.0, 4),
+            "open_interest_btc": round(oi_btc, 2),
+            "open_interest_usd": oi_usd,
+            "oi_change_24h": None,
+            "source": "okx",
+        }
+    except Exception as e:
+        errors.append(f"okx: {e}")
+
+    # 2. Bybit v5 linear ticker fallback (BTCUSDT)
+    try:
+        bb_resp = get_json("https://api.bybit.com/v5/market/tickers?category=linear&symbol=BTCUSDT")
+        row = (bb_resp.get("result", {}).get("list") or [{}])[0]
+        funding_dec = float(row["fundingRate"])
+        oi_btc = float(row["openInterest"])
+        raw_oi_usd = row.get("openInterestValue")
+        oi_usd = round(float(raw_oi_usd), 2) if raw_oi_usd not in (None, "") else (
+            round(oi_btc * btc_price, 2) if (btc_price and btc_price > 0) else None
+        )
+        return {
+            "funding_rate": round(funding_dec, 6),
+            "funding_rate_pct": round(funding_dec * 100.0, 4),
+            "open_interest_btc": round(oi_btc, 2),
+            "open_interest_usd": oi_usd,
+            "oi_change_24h": None,
+            "source": "bybit",
+        }
+    except Exception as e:
+        errors.append(f"bybit: {e}")
+
+    raise RuntimeError(" | ".join(errors))
 
 
 def fetch_mempool() -> Dict[str, Any]:
@@ -103,7 +148,7 @@ def fetch_fng() -> Dict[str, Any]:
 
 
 def fetch_yahoo_quote(symbol: str) -> Dict[str, Any]:
-    """Yahoo Finance Chart JSON 接口（免 Key）。注意 change_pct 为近 5 个交易日相对涨跌幅。"""
+    """Yahoo Finance Chart JSON 接口（免 Key）。对 ^TNX 额外记录 change_bps 避免混淆相对百分比与基点。"""
     encoded = requests.utils.quote(symbol, safe="")
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{encoded}?interval=1d&range=5d"
     data = get_json(url)
@@ -111,10 +156,14 @@ def fetch_yahoo_quote(symbol: str) -> Dict[str, Any]:
     price = float(meta["regularMarketPrice"])
     prev = float(meta.get("chartPreviousClose") or meta.get("previousClose") or price)
     change_pct = ((price - prev) / prev) * 100.0 if prev else 0.0
-    return {
+    result: Dict[str, Any] = {
         "price": round(price, 2),
         "change_pct": round(change_pct, 2),
     }
+    if symbol == "^TNX":
+        # ^TNX 报价单位为百分点（如 5.01 = 5.01%），乘以 100 即近似基点变动 (bp)
+        result["change_bps"] = round((price - prev) * 100.0, 1)
+    return result
 
 
 def parse_farside_number(text: str) -> Optional[float]:
@@ -252,6 +301,49 @@ OFFICIAL_2027_MACRO_EVENTS: List[Dict[str, str]] = [
 ]
 
 
+def _format_ff_short_name(title: str, category: str, country: str) -> str:
+    """将 ForexFactory 事件标题映射为简洁中文标签；未命中时按单词边界截断，绝不截断半个单词。"""
+    tl = title.lower()
+    prefix = "美国" if country == "US" else ("日本" if country == "JP" else "")
+    rules = [
+        ("core pce", "美国核心 PCE"),
+        ("pce price index", "美国 PCE"),
+        ("final gdp", f"{prefix} GDP 终值"),
+        ("advance gdp", f"{prefix} GDP 初值"),
+        ("prelim gdp", f"{prefix} GDP 修正"),
+        ("gdp", f"{prefix} GDP"),
+        ("ueda", "植田和男讲话"),
+        ("powell", "鲍威尔讲话"),
+        ("core cpi", f"{prefix}核心 CPI"),
+        ("cpi", f"{prefix} CPI"),
+        ("non-farm", "美国非农 NFP"),
+        ("nonfarm", "美国非农 NFP"),
+        ("fomc", "FOMC 决议"),
+        ("federal funds rate", "FOMC 决议"),
+        ("monetary policy statement", "BoJ 决议"),
+        ("boj policy rate", "BoJ 决议"),
+        ("bank of japan", "BoJ 决议"),
+        ("core ppi", f"{prefix}核心 PPI"),
+        ("ppi", f"{prefix} PPI"),
+        ("retail sales", f"{prefix}零售销售"),
+        ("unemployment claims", "美国初请失业金"),
+        ("jobless claims", "美国初请失业金"),
+        ("ism manufacturing", "ISM 制造业"),
+        ("ism services", "ISM 服务业"),
+    ]
+    for kw, label in rules:
+        if kw in tl:
+            return label.strip()
+    # 未命中则按完整单词边界裁剪（最多 20 字符）
+    clean = re.sub(r"\s+", " ", title).strip()
+    if len(clean) <= 20:
+        return clean
+    cut = clean[:20]
+    if " " in cut:
+        cut = cut.rsplit(" ", 1)[0]
+    return cut.strip(" -,:;")
+
+
 def _parse_iso_utc(s: str) -> dt.datetime:
     return dt.datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(dt.timezone.utc)
 
@@ -306,7 +398,7 @@ def _fetch_forexfactory_high_events() -> List[Dict[str, Any]]:
                     {
                         "id": ev_id,
                         "name": title,
-                        "short_name": title[:16],
+                        "short_name": _format_ff_short_name(title, cat, country),
                         "category": cat,
                         "country": country,
                         "datetime_utc": ev_dt.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -377,7 +469,7 @@ def main() -> None:
 
     jobs = [
         ("btc", fetch_btc_spot),
-        ("futures", fetch_futures),
+        ("futures", lambda: fetch_futures(out.get("btc", {}).get("price"))),
         ("mempool", fetch_mempool),
         ("fear_greed", fetch_fng),
         ("mstr", lambda: fetch_yahoo_quote("MSTR")),
@@ -403,3 +495,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+```
