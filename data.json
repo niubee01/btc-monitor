@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-24 04:14:46 AEDT",
+  "updated_at_mel": "2026-12-24 09:52:50 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -14,42 +14,42 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 46819.0,
-    "change_24h": 3.69,
-    "volume_24h": 34368961700.34,
+    "price": 46961.0,
+    "change_24h": -3.33,
+    "volume_24h": 26424763573.13,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 0.0001,
-    "funding_rate_pct": 0.01,
-    "open_interest_btc": 33009.52,
-    "open_interest_usd": 1546030638.65,
+    "funding_rate": 8.1e-05,
+    "funding_rate_pct": 0.0081,
+    "open_interest_btc": 32378.54,
+    "open_interest_usd": 1519301503.12,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.01
+    "okx_funding_pct": 0.0081
   },
   "mempool": {
-    "count": 97804,
-    "fastest_fee": 6,
-    "half_hour_fee": 5,
-    "economy_fee": 3
+    "count": 83223,
+    "fastest_fee": 1,
+    "half_hour_fee": 1,
+    "economy_fee": 1
   },
   "fear_greed": {
     "value": 10,
     "classification": "Extreme Fear"
   },
   "mstr": {
-    "price": 60.11,
-    "change_pct": 3.67
+    "price": 61.41,
+    "change_pct": 5.92
   },
   "dxy": {
-    "price": 106.4,
-    "change_pct": 0.23
+    "price": 106.34,
+    "change_pct": 0.17
   },
   "us10y": {
-    "price": 5.04,
-    "change_pct": 0.56,
-    "change_bps": 2.8
+    "price": 5.03,
+    "change_pct": 0.36,
+    "change_bps": 1.8
   },
   "etf_flows": {
     "recent_days": [
@@ -190,41 +190,10 @@
     }
   ],
   "oi_total": {
-    "usd": 33820101925.76,
-    "change_24h": 14.87,
-    "count": 34,
+    "usd": 31370164095.4,
+    "change_24h": -5.95,
+    "count": 33,
     "history": [
-      {
-        "t": 1797905445,
-        "usd": 34586006297.66
-      },
-      {
-        "t": 1797906078,
-        "usd": 34625755102.95
-      },
-      {
-        "t": 1797907979,
-        "usd": 34739535755.77
-      },
-      {
-        "t": 1797911629,
-        "usd": 32042222643.61
-      },
-      {
-        "t": 1797912713,
-        "usd": 32182657346.15,
-        "count": 34
-      },
-      {
-        "t": 1797914531,
-        "usd": 32066320953.0,
-        "count": 34
-      },
-      {
-        "t": 1797916097,
-        "usd": 32024280573.49,
-        "count": 34
-      },
       {
         "t": 1797939020,
         "usd": 30948483721.97,
@@ -254,6 +223,11 @@
         "t": 1798046087,
         "usd": 33820101925.76,
         "count": 34
+      },
+      {
+        "t": 1798066372,
+        "usd": 31370164095.4,
+        "count": 33
       }
     ],
     "source": "coingecko"
