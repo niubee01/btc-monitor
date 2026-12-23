@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-23 06:15:50 AEDT",
+  "updated_at_mel": "2026-12-23 11:27:24 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -14,37 +14,37 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 45165.0,
-    "change_24h": 0.87,
-    "volume_24h": 23370673185.85,
+    "price": 47602.0,
+    "change_24h": 5.84,
+    "volume_24h": 34022928654.45,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 6.1e-05,
-    "funding_rate_pct": 0.0061,
-    "open_interest_btc": 31411.09,
-    "open_interest_usd": 1419215728.32,
+    "funding_rate": 0.0001,
+    "funding_rate_pct": 0.01,
+    "open_interest_btc": 30893.78,
+    "open_interest_usd": 1472694168.46,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0061
+    "okx_funding_pct": 0.01
   },
   "mempool": {
-    "count": 90958,
+    "count": 91025,
     "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
   "fear_greed": {
-    "value": 12,
+    "value": 10,
     "classification": "Extreme Fear"
   },
   "mstr": {
-    "price": 58.22,
-    "change_pct": 0.41
+    "price": 61.51,
+    "change_pct": 6.09
   },
   "dxy": {
-    "price": 106.12,
-    "change_pct": -0.04
+    "price": 106.13,
+    "change_pct": -0.03
   },
   "us10y": {
     "price": 5.01,
@@ -109,20 +109,20 @@
       },
       {
         "date": "22 Dec 2026",
-        "total_m": 0.0,
+        "total_m": -81.6,
         "pending": false,
         "missing_count": 0,
-        "dash_count": 12,
+        "dash_count": 6,
         "ibit_pending": false,
         "pending_note": null
       }
     ],
     "latest": {
       "date": "22 Dec 2026",
-      "total_m": 0.0,
+      "total_m": -81.6,
       "pending": false,
       "missing_count": 0,
-      "dash_count": 12,
+      "dash_count": 6,
       "ibit_pending": false,
       "pending_note": null
     }
@@ -190,8 +190,8 @@
     }
   ],
   "oi_total": {
-    "usd": 29441054418.07,
-    "change_24h": null,
+    "usd": 33354925898.41,
+    "change_24h": -3.56,
     "count": 34,
     "history": [
       {
@@ -233,6 +233,11 @@
       {
         "t": 1797966952,
         "usd": 29441054418.07,
+        "count": 34
+      },
+      {
+        "t": 1797985645,
+        "usd": 33354925898.41,
         "count": 34
       }
     ],
