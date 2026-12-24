@@ -321,9 +321,9 @@
               <span id="kpi-funding" class="text-lg font-bold text-emerald-400 tabular-nums">+0.0019%</span>
             </div>
           </div>
-          <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
-            <span class="text-slate-400">OI / 总市值比:</span>
-            <span id="kpi-oiMcapRatio" class="font-semibold text-rose-400 tabular-nums">3.90% (高杠杆拥挤)</span>
+          <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between gap-2 text-xs">
+            <span class="text-slate-400 whitespace-nowrap shrink-0">OI / 总市值比:</span>
+            <span id="kpi-oiMcapRatio" class="font-semibold text-rose-400 tabular-nums text-right leading-tight">3.90% (高杠杆拥挤)</span>
           </div>
         </div>
 
@@ -612,9 +612,10 @@
       <div class="lg:col-span-5 glass-card rounded-2xl p-5 flex flex-col">
         <div class="flex items-center justify-between mb-4">
           <div>
-            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-              <i data-lucide="radar" class="w-5 h-5 text-blue-400"></i>
-              巨鲸大额转账异动追踪（静态示例 · 未核实）
+            <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2 flex-wrap">
+              <i data-lucide="radar" class="w-5 h-5 text-blue-400 shrink-0"></i>
+              <span>巨鲸大额转账异动追踪</span>
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/25 whitespace-nowrap shrink-0">静态示例 · 未核实</span>
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">单笔 &ge; 500 BTC 链上流向监测 (交易所充值=抛压 / 提现=囤币)</p>
           </div>
@@ -636,9 +637,9 @@
             <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-400 border border-slate-700/70">静态快照/兜底</span>
           </div>
           <div class="bg-slate-900/80 border border-slate-800 rounded-xl p-2.5">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-slate-400 text-[11px]">Coinbase 7日溢价 (%)</span>
-              <span id="whale-cbTrendTag" class="text-[10px] font-semibold text-amber-300">负溢价收敛中</span>
+            <div class="flex items-center justify-between gap-1.5 mb-1">
+              <span class="text-slate-400 text-[11px] flex items-center gap-1.5">Coinbase 7日溢价 (%) <span id="whale-cbSourceTag" class="text-[9px] text-slate-500 whitespace-nowrap shrink-0">静态快照/兜底</span></span>
+              <span id="whale-cbTrendTag" class="text-[10px] font-semibold text-amber-300 whitespace-nowrap shrink-0">负溢价收敛中</span>
             </div>
             <div class="flex items-end justify-between gap-2">
               <span id="whale-cbPremium" class="text-sm font-bold text-rose-400 tabular-nums">-0.14%</span>
@@ -788,7 +789,7 @@
         <div class="mt-3 pt-3 border-t border-slate-800/80 space-y-2.5 text-xs text-slate-400">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
             <div id="etf-streakBox" class="px-3 py-2 rounded-lg bg-rose-500/10 border border-rose-500/25 text-rose-200">
-              <strong>最新交易日净流:</strong> <span id="etf-latestVal" class="tabular-nums font-bold">+$9.7M</span>（<span id="etf-latestLabel">21 Dec 2026</span> · 上周12/14–18合计 -$902.4M）
+              <strong>最新交易日净流:</strong> <span id="etf-latestVal" class="tabular-nums font-bold">+$9.7M</span>（<span id="etf-latestLabel">21 Dec 2026</span> · <span class="inline-block whitespace-nowrap">上周 12/14–18: -$902.4M</span>）
             </div>
             <div class="px-3 py-2 rounded-lg bg-slate-900/90 border border-slate-800 text-slate-300">
               <strong id="etf-sumLabel">近7日已结算合计:</strong> <span id="etf-sumRecent" class="text-rose-300 tabular-nums font-bold">-$1,089.9M</span> · <span class="text-slate-400">数据源: Farside Investors</span>
@@ -1083,7 +1084,7 @@
       <div class="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
         <div class="space-y-1.5">
           <div class="flex items-center gap-2 flex-wrap">
-            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">Driven / ocmacro 口径 · 2026-12-15</span>
+            <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30">市场基准校准: 2026-12-23（ocmacro +3.10 为最新公开读数）</span>
             <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
               <i data-lucide="scale" class="w-5 h-5 text-indigo-400"></i>
               美联储鹰鸽光谱与官员立场看板
@@ -1091,7 +1092,7 @@
             <span id="fedCampSummaryBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-500/15 text-rose-300 border border-rose-500/30">偏鹰紧缩共识</span>
           </div>
           <p class="text-xs text-slate-400">
-            融合 <strong class="text-slate-200">Polymarket 实时押注 + 2Y 美债</strong>、<strong class="text-slate-200">ocmacro 综合鹰鸽指数 (+3.10)</strong> 与 <strong class="text-slate-200">2026 FOMC 12 位票委及 2027 点阵图</strong>，直接联动宏观流动性与 BTC 周期评分。
+            融合 <strong class="text-slate-200">Polymarket 实时押注 + 2Y 美债</strong>、<strong class="text-slate-200">ocmacro 综合鹰鸽指数 (+3.10 · 12-15 读数)</strong> 与 <strong class="text-slate-200">2026 FOMC 12 位票委及 2027 点阵图</strong>，直接联动宏观流动性与 BTC 周期评分。
           </p>
           <!-- 信号融合模式切换 -->
           <div class="pt-1 flex items-center gap-2 flex-wrap">
@@ -1128,7 +1129,7 @@
 
           <div class="bg-slate-900/90 border border-slate-800 rounded-xl px-4 py-2.5 min-w-[215px] text-xs space-y-1 flex flex-col justify-center">
             <div class="flex justify-between gap-3"><span class="text-slate-400">最新决议:</span><strong class="text-white tabular-nums">12-09 加息 +25bp</strong></div>
-            <div class="flex justify-between gap-3"><span class="text-slate-400">有效联邦基金利率:</span><strong class="text-slate-200 tabular-nums">3.88% (10月均值,+13bp)</strong></div>
+            <div class="flex justify-between gap-3"><span class="text-slate-400">目标利率区间:</span><strong class="text-slate-200 tabular-nums">4.00%–4.25% (12-09 加息后)</strong></div>
             <div class="flex justify-between gap-3"><span class="text-slate-400">2026年8次会议:</span><strong class="text-amber-300 tabular-nums">加2 / 降0 / 维持6</strong></div>
             <div class="flex justify-between gap-3"><span class="text-slate-400">下次议息 (ET):</span><strong id="fedNextMeetingCountdown" class="text-indigo-300 tabular-nums">01-27 14:00 (约36天)</strong></div>
           </div>
@@ -1164,7 +1165,7 @@
         <div class="bg-slate-900/75 border border-amber-500/25 rounded-xl p-3">
           <span class="text-slate-400 block text-[11px]">2年期美债收益率</span>
           <div class="flex items-baseline gap-1.5 mt-1">
-            <strong class="text-lg font-bold text-amber-300 tabular-nums">4.86%</strong>
+            <strong class="text-lg font-bold text-amber-300 tabular-nums">4.87%</strong>
             <span class="text-[11px] text-rose-400 tabular-nums">+5bp</span>
           </div>
           <span class="text-[10px] text-slate-500 block mt-0.5">对政策预期最敏感</span>
@@ -1231,7 +1232,7 @@
           <div>
             <div class="flex items-center justify-between mb-2.5">
               <h3 class="text-xs font-semibold text-slate-200">Polymarket 1月议息概率分布</h3>
-              <span class="text-[10px] text-indigo-300 font-semibold">期货 ~82% · 加权 +21bp</span>
+              <span class="text-[10px] text-indigo-300 font-semibold">期货 ~82% · 加权 +21bp · 3月再加息 ~61%</span>
             </div>
             <div class="space-y-2 text-[11px]">
               <div>
@@ -1459,6 +1460,12 @@
         mstrMarketDate: null,
         dxyChangePct: null,
         us10yChangePct: null,
+        pceHeadline: 3.8,
+        pceCore: 3.4,
+        pcePeriod: '11月',
+        oilBrent: 91.0,
+        oilChangePct: null,
+        oilMarketDate: null,
         us10yChangeBps: null,
         futuresSource: null,
         oiChangeIsLive: false,
@@ -1655,7 +1662,7 @@
 
     function getEffectiveFedScore() {
       const base = state.fedScore; // 默认 +3.10 (ocmacro 口径)
-      const fastScore = Number(Math.min(10, Math.max(-10, base + 1.3)).toFixed(1)); // Polymarket ~85% + 2Y 4.86% 偏鹰溢价 (+4.4)
+      const fastScore = Number(Math.min(10, Math.max(-10, base + 1.3)).toFixed(1)); // Polymarket ~85% + 2Y 4.87% 偏鹰溢价 (+4.4)
       const blendedScore = Number(Math.min(10, Math.max(-10, base * 0.6 + fastScore * 0.4)).toFixed(1)); // 默认 +3.6
       if (fedSignalMode === 'fast') return fastScore;
       if (fedSignalMode === 'ocmacro') return base;
@@ -1871,6 +1878,38 @@
           state.us10yChangeBps = Number(d.us10y.change_bps.toFixed(1));
         }
         applied++;
+      }
+      if (d.oil && typeof d.oil.price === 'number' && Number.isFinite(d.oil.price)) {
+        state.oilBrent = Number(d.oil.price.toFixed(2));
+        if (typeof d.oil.change_pct === 'number' && Number.isFinite(d.oil.change_pct)) {
+          state.oilChangePct = Number(d.oil.change_pct.toFixed(2));
+        }
+        state.oilMarketDate = d.oil.market_date || null;
+        applied++;
+      }
+      // 6B. Coinbase Premium (coinbase_premium: { pct, cb_price, ref_price, ref_source, history_7d })
+      if (d.status && d.status.coinbase_premium === 'ok' && d.coinbase_premium && typeof d.coinbase_premium.pct === 'number' && Number.isFinite(d.coinbase_premium.pct)) {
+        state.cbPremium = Number(d.coinbase_premium.pct.toFixed(2));
+        if (Array.isArray(d.coinbase_premium.history_7d) && d.coinbase_premium.history_7d.length) {
+          const histVals = d.coinbase_premium.history_7d
+            .map(h => (h && typeof h.pct === 'number' && Number.isFinite(h.pct)) ? Number(h.pct.toFixed(2)) : null)
+            .filter(v => v !== null);
+          if (histVals.length) state.cbPremium7d = histVals;
+        }
+        const cbSrcTag = document.getElementById('whale-cbSourceTag');
+        if (cbSrcTag) {
+          cbSrcTag.textContent = 'data.json 自动';
+          cbSrcTag.className = 'text-[9px] text-emerald-400 whitespace-nowrap shrink-0';
+        }
+        applied++;
+      }
+      // 6C. 可选 d.fed 自动化接口钩子
+      if (d.fed && typeof d.fed === 'object') {
+        const fedVal = d.fed.score ?? d.fed.fed_score;
+        if (typeof fedVal === 'number' && Number.isFinite(fedVal)) {
+          state.fedScore = Number(fedVal.toFixed(2));
+          applied++;
+        }
       }
 
       // 7. Spot BTC ETF (etf_flows: { recent_days: [{ date, total_m }], latest: { date, total_m } })
@@ -2170,7 +2209,7 @@
         risks.push({
           level: 'high',
           title: `美联储立场偏鹰预警 (${modeLabel} ${effFed >= 0 ? '+' : ''}${effFed.toFixed(1)})`,
-          detail: `高于自定义警戒线 ${thresholds.fedHawkWarn >= 0 ? '+' : ''}${thresholds.fedHawkWarn.toFixed(1)}。Polymarket/Kalshi 1月加息25bp ~85%（期货 ~82%）、2Y美债 4.86% (+5bp)，2027 点阵图中位数指向再加息 2 次 (4.625%)。`
+          detail: `高于自定义警戒线 ${thresholds.fedHawkWarn >= 0 ? '+' : ''}${thresholds.fedHawkWarn.toFixed(1)}。最新 PCE 3.8% / 核心 3.4% 黏性偏鹰，2Y美债 4.87%，Polymarket 1月加息25bp ~85%（期货 ~82%，3月再加息 ~61%），2027 点阵图中位数指向再加息 2 次 (4.625%)。`
         });
       }
       if (state.etf30dK < 0) {
@@ -2355,8 +2394,8 @@
       const isHighOi = analytics.oiMcapRatio >= thresholds.oiRatioAlert;
       const isNearOi = !isHighOi && (analytics.oiMcapRatio >= thresholds.oiRatioAlert - 0.30 || pctlKpi >= 85);
       const oiTierTxt = isHighOi ? '高杠杆拥挤' : (isNearOi ? '接近警戒 · 偏拥挤' : '杠杆健康');
-      ratioEl.textContent = `${analytics.oiMcapRatio.toFixed(2)}% (${oiTierTxt}${state.oiTotalLive ? '，永续口径' : '，静态参考'})`;
-      ratioEl.className = isHighOi ? 'font-semibold text-rose-400 tabular-nums' : (isNearOi ? 'font-semibold text-amber-400 tabular-nums' : 'font-semibold text-emerald-400 tabular-nums');
+      ratioEl.textContent = `${analytics.oiMcapRatio.toFixed(2)}% (${oiTierTxt}${state.oiTotalLive ? '·永续' : '·静态'})`;
+      ratioEl.className = (isHighOi ? 'text-rose-400' : (isNearOi ? 'text-amber-400' : 'text-emerald-400')) + ' font-semibold tabular-nums text-right leading-tight';
 
       // Mempool
       document.getElementById('kpi-feeFast').textContent = state.feeFast;
@@ -2370,7 +2409,7 @@
       document.getElementById('score-bottom').textContent = analytics.bottomScore;
       document.getElementById('bar-bottom').style.width = `${analytics.bottomScore}%`;
       const lsn = document.getElementById('leftValSubnote');
-      if (lsn) lsn.textContent = analytics.bullScore < 45 ? '右侧确认偏弱 · 便宜不等于马上涨' : '左侧估值与右侧趋势趋于共振';
+      if (lsn) lsn.textContent = (analytics.bullScore < 45 ? '右侧确认偏弱' : '左侧与右侧共振') + ' · MVRV Z/NUPL/Puell/清算为静态基准，价/RP 比值随实时价联动';
       document.getElementById('score-bull').textContent = analytics.bullScore;
       document.getElementById('bar-bull').style.width = `${analytics.bullScore}%`;
       document.getElementById('phaseVerdictTag').textContent = analytics.phaseVerdict;
@@ -2443,7 +2482,7 @@
         },
         {
           name: 'Realized Price (已实现价)',
-          subTag: '口径: Glassnode 全网估算 (~$51,000) / 可编辑',
+          subTag: 'Glassnode 估算 (~$51,000) · 可编辑',
           val: `$${state.realizedPrice.toLocaleString()}`,
           pct: Math.min(100, Math.max(4, (analytics.mvrvRatio / 2.2) * 100)),
           bottomLbl: '现价/RP < 1.0x',
@@ -2465,7 +2504,7 @@
       document.getElementById('onchainGaugesGrid').innerHTML = gauges.map(g => `
         <div class="bg-slate-900/75 border border-slate-800 rounded-xl p-3.5">
           <div class="flex items-center justify-between">
-            <div><span class="text-xs font-medium text-slate-300 block">${g.name}</span>${g.subTag ? `<span class="text-[9px] text-slate-500 block mt-0.5">${g.subTag}</span>` : ""}</div>
+            <div><span class="text-xs font-medium text-slate-300 block">${g.name}</span>${g.subTag ? `<span class="text-[9px] text-slate-500 block mt-0.5 whitespace-nowrap">${g.subTag}</span>` : ""}</div>
             <span class="text-[10px] font-semibold px-2 py-0.5 rounded whitespace-nowrap shrink-0 ${g.zoneCls}">${g.zone}</span>
           </div>
           <div class="mt-2 text-xl font-bold text-white tabular-nums">${g.val}</div>
@@ -2815,6 +2854,20 @@
           impact: '中性观察',
           cls: 'bg-slate-700/60 text-slate-300',
           note: '就业韧性影响利率维持高位时长'
+        },
+        {
+          name: `美国整体 / 核心 PCE (${state.pcePeriod || '11月'})`,
+          val: `${Number(state.pceHeadline ?? 3.8).toFixed(1)}% / ${Number(state.pceCore ?? 3.4).toFixed(1)}%`,
+          impact: '黏性偏鹰',
+          cls: 'bg-amber-500/15 text-amber-300',
+          note: '核心 3 个月年化 3.6% · 12/23 公布（静态基准，已核实 2026-12-23）'
+        },
+        {
+          name: '布伦特原油 (Brent)',
+          val: `$${Number(state.oilBrent ?? 91.0).toFixed(2)}/桶`,
+          impact: Number(state.oilBrent ?? 91.0) >= 85 ? '通胀压力' : '温和',
+          cls: Number(state.oilBrent ?? 91.0) >= 85 ? 'bg-rose-500/15 text-rose-300' : 'bg-emerald-500/15 text-emerald-300',
+          note: `${typeof state.oilChangePct === 'number' && Number.isFinite(state.oilChangePct) ? `${state.oilMarketDate ? state.oilMarketDate + ' ' : ''}日内 ${state.oilChangePct >= 0 ? '+' : ''}${state.oilChangePct.toFixed(2)}% · ` : ''}Yahoo 自动`
         }
       ];
 
@@ -3109,7 +3162,14 @@
               pointLabels: { color: '#CBD5E1', font: { size: 11 } }
             }
           },
-          plugins: { legend: { display: false } }
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => `得分: ${ctx.raw} / 100`
+              }
+            }
+          }
         }
       });
 
@@ -3205,9 +3265,33 @@
             borderRadius: 5
           }]
         },
+        plugins: [{
+          id: 'etfBarValueLabels',
+          afterDatasetsDraw(chart) {
+            const { ctx } = chart;
+            const meta = chart.getDatasetMeta(0);
+            const data = chart.data.datasets[0].data || [];
+            ctx.save();
+            ctx.font = '600 10px Inter, system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            meta.data.forEach((bar, i) => {
+              const raw = data[i];
+              if (raw === null || raw === undefined || !Number.isFinite(Number(raw))) return;
+              const num = Number(raw);
+              const row = (state.etfRecentDays || [])[i];
+              const isPend = Boolean(row && row.pending);
+              const text = isPend ? '暂定' : `${num >= 0 ? '+' : ''}${num.toFixed(1)}`;
+              const yOffset = num >= 0 ? -5 : 11;
+              ctx.fillStyle = isPend ? '#FCD34D' : (num >= 0 ? '#6EE7B7' : '#FDA4AF');
+              ctx.fillText(text, bar.x, bar.y + yOffset);
+            });
+            ctx.restore();
+          }
+        }],
         options: {
           responsive: true,
           maintainAspectRatio: false,
+          layout: { padding: { top: 18, bottom: 8 } },
           plugins: {
             legend: { display: false },
             tooltip: {
@@ -3310,7 +3394,15 @@
     function updateCharts(analytics) {
       if (typeof Chart === 'undefined') return;
       if (charts.radar) {
-        charts.radar.data.datasets[0].data = analytics.radarScores;
+        const rs = analytics.radarScores;
+        charts.radar.data.labels = [
+          ['链上估值', `${rs[0]}/100`],
+          ['情绪赔率', `${rs[1]}/100`],
+          ['衍生品健康', `${rs[2]}/100`],
+          ['宏观流动性', `${rs[3]}/100`],
+          ['ETF 买盘', `${rs[4]}/100`]
+        ];
+        charts.radar.data.datasets[0].data = rs;
         charts.radar.update('none');
       }
       // whaleAccumChart 保留诚实的原始静态日期 (12-01 ~ 12-16)，不再将末位改为今日日期

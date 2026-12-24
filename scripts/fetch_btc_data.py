@@ -190,6 +190,54 @@ def fetch_oi_total(history: List[Dict[str, Any]]) -> Dict[str, Any]:
     }
 
 
+
+def fetch_coinbase_premium(prev_history: Optional[List[Dict[str, Any]]] = None) -> Dict[str, Any]:
+    """Coinbase BTC/USD 相对 OKX (回退 Binance) BTC/USDT 溢价 (%)，按墨尔本日期去重保留最近 7 天。"""
+    cb_data = get_json("https://api.coinbase.com/v2/prices/BTC-USD/spot")
+    cb_price = float(cb_data["data"]["amount"])
+
+    ref_price: Optional[float] = None
+    ref_source = ""
+    try:
+        okx_data = get_json("https://www.okx.com/api/v5/market/ticker?instId=BTC-USDT")
+        ref_price = float(okx_data["data"][0]["last"])
+        ref_source = "okx"
+    except Exception:
+        bn_data = get_json("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT")
+        ref_price = float(bn_data["price"])
+        ref_source = "binance"
+
+    if not ref_price or ref_price <= 0:
+        raise ValueError("Invalid reference BTC/USDT price for Coinbase premium")
+
+    premium_pct = round((cb_price - ref_price) / ref_price * 100.0, 4)
+    now_mel = dt.datetime.now(dt.timezone.utc).astimezone(ZoneInfo("Australia/Melbourne"))
+    today_str = now_mel.strftime("%Y-%m-%d")
+
+    by_date: Dict[str, Dict[str, Any]] = {}
+    if isinstance(prev_history, list):
+        for item in prev_history:
+            if not isinstance(item, dict):
+                continue
+            d_str = str(item.get("date", "")).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", d_str):
+                continue
+            pct_val = item.get("pct")
+            if isinstance(pct_val, (int, float)) and not isinstance(pct_val, bool):
+                by_date[d_str] = {"date": d_str, "pct": round(float(pct_val), 4)}
+
+    by_date[today_str] = {"date": today_str, "pct": premium_pct}
+    history_7d = [by_date[k] for k in sorted(by_date.keys())][-7:]
+
+    return {
+        "pct": premium_pct,
+        "cb_price": round(cb_price, 2),
+        "ref_price": round(ref_price, 2),
+        "ref_source": ref_source,
+        "history_7d": history_7d,
+    }
+
+
 def fetch_mstr_treasury(prev_holdings: int = 855000) -> Dict[str, Any]:
     """CoinGecko 上市公司持币数据；偏离上次持仓超过 10% 视为异常。"""
     rows = get_json("https://api.coingecko.com/api/v3/companies/public_treasury/bitcoin")["companies"]
@@ -672,6 +720,8 @@ def main() -> None:
         "mstr": dict(prev.get("mstr", {})),
         "dxy": dict(prev.get("dxy", {})),
         "us10y": dict(prev.get("us10y", {})),
+        "oil": dict(prev.get("oil", {})),
+        "coinbase_premium": dict(prev.get("coinbase_premium", {})),
         "etf_flows": dict(prev.get("etf_flows", {})),
         "macro_events": list(prev.get("macro_events", [])),
         "oi_total": dict(prev.get("oi_total", {})),
@@ -689,6 +739,8 @@ def main() -> None:
         ("mstr_treasury", lambda: fetch_mstr_treasury(out.get("mstr_treasury", {}).get("holdings") or 855000)),
         ("dxy", lambda: fetch_yahoo_quote("DX-Y.NYB")),
         ("us10y", lambda: fetch_yahoo_quote("^TNX")),
+        ("oil", lambda: fetch_yahoo_quote("BZ=F")),
+        ("coinbase_premium", lambda: fetch_coinbase_premium(out.get("coinbase_premium", {}).get("history_7d", []))),
         ("etf_flows", lambda: fetch_farside_etf(limit=7)),
         ("macro_events", lambda: fetch_macro_events(limit=6, now_utc=now_utc)),
     ]
