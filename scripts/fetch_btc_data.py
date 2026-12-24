@@ -587,6 +587,73 @@ def fetch_macro_events(limit: int = 6, now_utc: Optional[dt.datetime] = None) ->
     return [ev for _, ev in upcoming[:limit]]
 
 
+
+def update_daily_history(
+    prev_history: List[Dict[str, Any]],
+    now_mel: dt.datetime,
+    btc_price: Any = None,
+    oi_usd_b: Any = None,
+    funding_pct: Any = None,
+    max_days: int = 14,
+) -> List[Dict[str, Any]]:
+    """按墨尔本日期去重滚动维护最多 14 天的真实历史快照（不伪造任何鲸鱼数据）。"""
+    import math
+
+    def _clean(val: Any, ndigits: int) -> Optional[float]:
+        if val is None or isinstance(val, bool):
+            return None
+        try:
+            fval = float(val)
+        except (TypeError, ValueError):
+            return None
+        if not math.isfinite(fval):
+            return None
+        return round(fval, ndigits)
+
+    by_date: Dict[str, Dict[str, Any]] = {}
+    if isinstance(prev_history, list):
+        for item in prev_history:
+            if not isinstance(item, dict):
+                continue
+            d_str = str(item.get("date", "")).strip()
+            if not re.match(r"^\d{4}-\d{2}-\d{2}$", d_str):
+                continue
+            lbl = str(item.get("label") or d_str[5:]).strip()
+            by_date[d_str] = {
+                "date": d_str,
+                "label": lbl,
+                "btc_price": _clean(item.get("btc_price"), 2),
+                "oi_usd_b": _clean(item.get("oi_usd_b"), 2),
+                "funding_pct": _clean(item.get("funding_pct"), 4),
+            }
+
+    today_str = now_mel.strftime("%Y-%m-%d")
+    today_label = now_mel.strftime("%m-%d")
+    existing = by_date.get(today_str, {
+        "date": today_str,
+        "label": today_label,
+        "btc_price": None,
+        "oi_usd_b": None,
+        "funding_pct": None,
+    })
+
+    new_btc = _clean(btc_price, 2)
+    new_oi = _clean(oi_usd_b, 2)
+    new_fr = _clean(funding_pct, 4)
+
+    existing["label"] = today_label
+    if new_btc is not None:
+        existing["btc_price"] = new_btc
+    if new_oi is not None:
+        existing["oi_usd_b"] = new_oi
+    if new_fr is not None:
+        existing["funding_pct"] = new_fr
+
+    by_date[today_str] = existing
+    ordered = [by_date[k] for k in sorted(by_date.keys())]
+    return ordered[-max_days:]
+
+
 def main() -> None:
     prev = load_existing_data("data.json")
     now_utc = dt.datetime.now(dt.timezone.utc)
@@ -606,6 +673,7 @@ def main() -> None:
         "macro_events": list(prev.get("macro_events", [])),
         "oi_total": dict(prev.get("oi_total", {})),
         "mstr_treasury": dict(prev.get("mstr_treasury", {})),
+        "daily_history": list(prev.get("daily_history", [])),
     }
 
     jobs = [
@@ -628,6 +696,17 @@ def main() -> None:
             out["status"][key] = "ok"
         except Exception as e:
             out["status"][key] = f"error: {e}"
+
+    raw_oi_usd = out.get("oi_total", {}).get("usd")
+    oi_usd_b_val = (float(raw_oi_usd) / 1e9) if isinstance(raw_oi_usd, (int, float)) else None
+    out["daily_history"] = update_daily_history(
+        out.get("daily_history", []),
+        now_mel,
+        btc_price=out.get("btc", {}).get("price"),
+        oi_usd_b=oi_usd_b_val,
+        funding_pct=out.get("futures", {}).get("funding_rate_pct"),
+        max_days=14,
+    )
 
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(out, f, ensure_ascii=False, indent=2)
