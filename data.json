@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-24 11:25:07 AEDT",
+  "updated_at_mel": "2026-12-24 11:37:30 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -14,23 +14,23 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 47007.0,
-    "change_24h": -1.16,
-    "volume_24h": 24350249050.14,
+    "price": 47078.0,
+    "change_24h": -0.71,
+    "volume_24h": 24144974683.18,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 6.5e-05,
-    "funding_rate_pct": 0.0065,
-    "open_interest_btc": 32542.27,
-    "open_interest_usd": 1532473834.93,
+    "funding_rate": 6.6e-05,
+    "funding_rate_pct": 0.0066,
+    "open_interest_btc": 32612.24,
+    "open_interest_usd": 1535801611.1,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0065
+    "okx_funding_pct": 0.0066
   },
   "mempool": {
-    "count": 89825,
-    "fastest_fee": 3,
+    "count": 87520,
+    "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
@@ -40,16 +40,19 @@
   },
   "mstr": {
     "price": 61.41,
-    "change_pct": 5.92
+    "change_pct": -0.16,
+    "market_date": "12/23"
   },
   "dxy": {
     "price": 106.35,
-    "change_pct": 0.18
+    "change_pct": 0.23,
+    "market_date": "12/23"
   },
   "us10y": {
     "price": 5.03,
-    "change_pct": 0.36,
-    "change_bps": 1.8
+    "change_pct": 0.34,
+    "market_date": "12/23",
+    "change_bps": 1.7
   },
   "etf_flows": {
     "recent_days": [
@@ -112,7 +115,7 @@
         "total_m": -39.3,
         "pending": false,
         "missing_count": 0,
-        "dash_count": 6,
+        "dash_count": 5,
         "ibit_pending": false,
         "pending_note": null
       }
@@ -122,7 +125,7 @@
       "total_m": -39.3,
       "pending": false,
       "missing_count": 0,
-      "dash_count": 6,
+      "dash_count": 5,
       "ibit_pending": false,
       "pending_note": null
     }
@@ -190,8 +193,8 @@
     }
   ],
   "oi_total": {
-    "usd": 30782284762.22,
-    "change_24h": -7.71,
+    "usd": 30835250754.59,
+    "change_24h": -7.55,
     "count": 33,
     "history": [
       {
@@ -233,6 +236,11 @@
         "t": 1798071908,
         "usd": 30782284762.22,
         "count": 33
+      },
+      {
+        "t": 1798072652,
+        "usd": 30835250754.59,
+        "count": 33
       }
     ],
     "source": "coingecko"
@@ -246,9 +254,9 @@
     {
       "date": "2026-12-24",
       "label": "12-24",
-      "btc_price": 47007.0,
-      "oi_usd_b": 30.78,
-      "funding_pct": 0.0065
+      "btc_price": 47078.0,
+      "oi_usd_b": 30.84,
+      "funding_pct": 0.0066
     }
   ]
 }
