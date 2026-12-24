@@ -231,7 +231,9 @@ def fetch_yahoo_quote(symbol: str) -> Dict[str, Any]:
     # chartPreviousClose 是整个 range 之前的收盘价；这里改取前一交易日收盘价
     res = data["chart"]["result"][0]
     offset = int(meta.get("gmtoffset") or 0)
-    today = (int(meta["regularMarketTime"]) + offset) // 86400
+    market_ts = int(meta["regularMarketTime"]) + offset
+    today = market_ts // 86400
+    market_date = dt.datetime.fromtimestamp(market_ts, tz=dt.timezone.utc).strftime("%m/%d")
     closes = [
         c for t, c in zip(res.get("timestamp") or [], res["indicators"]["quote"][0].get("close") or [])
         if c is not None and (t + offset) // 86400 < today
@@ -243,6 +245,7 @@ def fetch_yahoo_quote(symbol: str) -> Dict[str, Any]:
     result: Dict[str, Any] = {
         "price": round(price, 2),
         "change_pct": round(change_pct, 2),
+        "market_date": market_date,
     }
     if symbol == "^TNX":
         # ^TNX 报价单位为百分点（如 5.01 = 5.01%），乘以 100 即近似基点变动 (bp)
