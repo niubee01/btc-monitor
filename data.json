@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-26 23:56:11 AEDT",
+  "updated_at_mel": "2026-12-27 05:50:25 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -16,23 +16,23 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 49223.0,
-    "change_24h": -2.08,
-    "volume_24h": 20748155356.12,
+    "price": 49610.0,
+    "change_24h": 0.37,
+    "volume_24h": 17874624638.38,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 2e-06,
-    "funding_rate_pct": 0.0002,
-    "open_interest_btc": 34896.67,
-    "open_interest_usd": 1718657468.43,
+    "funding_rate": 6e-06,
+    "funding_rate_pct": 0.0006,
+    "open_interest_btc": 34828.83,
+    "open_interest_usd": 1727558599.4,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0002
+    "okx_funding_pct": 0.0006
   },
   "mempool": {
-    "count": 129511,
-    "fastest_fee": 2,
+    "count": 139311,
+    "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
@@ -62,9 +62,9 @@
     "market_date": "12/24"
   },
   "coinbase_premium": {
-    "pct": -0.0569,
-    "cb_price": 49226.96,
-    "ref_price": 49255.0,
+    "pct": -0.0903,
+    "cb_price": 49588.89,
+    "ref_price": 49633.7,
     "ref_source": "okx",
     "history_7d": [
       {
@@ -78,6 +78,10 @@
       {
         "date": "2026-12-26",
         "pct": -0.0569
+      },
+      {
+        "date": "2026-12-27",
+        "pct": -0.0903
       }
     ]
   },
@@ -220,15 +224,10 @@
     }
   ],
   "oi_total": {
-    "usd": 32612417517.31,
-    "change_24h": -8.98,
+    "usd": 31484774570.06,
+    "change_24h": -9.68,
     "count": 33,
     "history": [
-      {
-        "t": 1798157520,
-        "usd": 34579206532.26,
-        "count": 33
-      },
       {
         "t": 1798178109,
         "usd": 34232923346.49,
@@ -268,6 +267,11 @@
         "t": 1798289772,
         "usd": 32612417517.31,
         "count": 33
+      },
+      {
+        "t": 1798311026,
+        "usd": 31484774570.06,
+        "count": 33
       }
     ],
     "source": "coingecko"
@@ -298,6 +302,13 @@
       "btc_price": 49223.0,
       "oi_usd_b": 32.61,
       "funding_pct": 0.0002
+    },
+    {
+      "date": "2026-12-27",
+      "label": "12-27",
+      "btc_price": 49610.0,
+      "oi_usd_b": 31.48,
+      "funding_pct": 0.0006
     }
   ]
 }
