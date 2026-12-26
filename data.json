@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-26 16:48:05 AEDT",
+  "updated_at_mel": "2026-12-26 20:01:59 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -16,22 +16,22 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 48973.0,
-    "change_24h": -1.6,
-    "volume_24h": 26772735020.66,
+    "price": 49101.0,
+    "change_24h": -1.85,
+    "volume_24h": 23728729632.45,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": -5e-06,
-    "funding_rate_pct": -0.0005,
-    "open_interest_btc": 34454.04,
-    "open_interest_usd": 1688868152.33,
+    "funding_rate": -1.8e-05,
+    "funding_rate_pct": -0.0018,
+    "open_interest_btc": 34867.19,
+    "open_interest_usd": 1711898775.55,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": -0.0005
+    "okx_funding_pct": -0.0018
   },
   "mempool": {
-    "count": 123681,
+    "count": 131280,
     "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
@@ -62,9 +62,9 @@
     "market_date": "12/24"
   },
   "coinbase_premium": {
-    "pct": -0.0839,
-    "cb_price": 49005.85,
-    "ref_price": 49047.0,
+    "pct": -0.1523,
+    "cb_price": 49081.33,
+    "ref_price": 49156.2,
     "ref_source": "okx",
     "history_7d": [
       {
@@ -77,7 +77,7 @@
       },
       {
         "date": "2026-12-26",
-        "pct": -0.0839
+        "pct": -0.1523
       }
     ]
   },
@@ -220,8 +220,8 @@
     }
   ],
   "oi_total": {
-    "usd": 32759443265.89,
-    "change_24h": -4.3,
+    "usd": 33196369700.02,
+    "change_24h": -4.94,
     "count": 33,
     "history": [
       {
@@ -263,6 +263,11 @@
         "t": 1798264087,
         "usd": 32759443265.89,
         "count": 33
+      },
+      {
+        "t": 1798275720,
+        "usd": 33196369700.02,
+        "count": 33
       }
     ],
     "source": "coingecko"
@@ -290,9 +295,9 @@
     {
       "date": "2026-12-26",
       "label": "12-26",
-      "btc_price": 48973.0,
-      "oi_usd_b": 32.76,
-      "funding_pct": -0.0005
+      "btc_price": 49101.0,
+      "oi_usd_b": 33.2,
+      "funding_pct": -0.0018
     }
   ]
 }
