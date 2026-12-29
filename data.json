@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2026-12-29 12:49:38 AEDT",
+  "updated_at_mel": "2026-12-29 20:29:05 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -16,23 +16,23 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 49002.0,
-    "change_24h": 0.38,
-    "volume_24h": 23309097581.74,
+    "price": 48730.0,
+    "change_24h": 0.76,
+    "volume_24h": 20956978348.46,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 2.7e-05,
-    "funding_rate_pct": 0.0027,
-    "open_interest_btc": 33531.4,
-    "open_interest_usd": 1644865928.85,
+    "funding_rate": 4e-06,
+    "funding_rate_pct": 0.0004,
+    "open_interest_btc": 33531.38,
+    "open_interest_usd": 1635546734.1,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0027
+    "okx_funding_pct": 0.0004
   },
   "mempool": {
-    "count": 181945,
-    "fastest_fee": 3,
+    "count": 176919,
+    "fastest_fee": 2,
     "half_hour_fee": 1,
     "economy_fee": 1
   },
@@ -46,9 +46,9 @@
     "market_date": "12/28"
   },
   "dxy": {
-    "price": 106.35,
-    "change_pct": 0.27,
-    "market_date": "12/28"
+    "price": 106.36,
+    "change_pct": -0.04,
+    "market_date": "12/29"
   },
   "us10y": {
     "price": 5.04,
@@ -57,14 +57,14 @@
     "change_bps": 0.8
   },
   "oil": {
-    "price": 88.66,
-    "change_pct": -2.36,
-    "market_date": "12/28"
+    "price": 88.74,
+    "change_pct": -1.56,
+    "market_date": "12/29"
   },
   "coinbase_premium": {
-    "pct": -0.13,
-    "cb_price": 49015.79,
-    "ref_price": 49079.6,
+    "pct": -0.1217,
+    "cb_price": 48741.59,
+    "ref_price": 48801.0,
     "ref_source": "okx",
     "history_7d": [
       {
@@ -89,7 +89,7 @@
       },
       {
         "date": "2026-12-29",
-        "pct": -0.13
+        "pct": -0.1217
       }
     ]
   },
@@ -151,20 +151,20 @@
       },
       {
         "date": "28 Dec 2026",
-        "total_m": 69.7,
+        "total_m": 147.8,
         "pending": false,
         "missing_count": 0,
-        "dash_count": 3,
+        "dash_count": 0,
         "ibit_pending": false,
         "pending_note": null
       }
     ],
     "latest": {
       "date": "28 Dec 2026",
-      "total_m": 69.7,
+      "total_m": 147.8,
       "pending": false,
       "missing_count": 0,
-      "dash_count": 3,
+      "dash_count": 0,
       "ibit_pending": false,
       "pending_note": null
     }
@@ -232,15 +232,10 @@
     }
   ],
   "oi_total": {
-    "usd": 31270680273.64,
-    "change_24h": -6.14,
+    "usd": 32432579346.39,
+    "change_24h": 0.4,
     "count": 33,
     "history": [
-      {
-        "t": 1798376888,
-        "usd": 33626915857.63,
-        "count": 33
-      },
       {
         "t": 1798397487,
         "usd": 33285135429.6,
@@ -264,6 +259,11 @@
       {
         "t": 1798508980,
         "usd": 31270680273.64,
+        "count": 33
+      },
+      {
+        "t": 1798536547,
+        "usd": 32432579346.39,
         "count": 33
       }
     ],
@@ -313,9 +313,9 @@
     {
       "date": "2026-12-29",
       "label": "12-29",
-      "btc_price": 49002.0,
-      "oi_usd_b": 31.27,
-      "funding_pct": 0.0027
+      "btc_price": 48730.0,
+      "oi_usd_b": 32.43,
+      "funding_pct": 0.0004
     }
   ]
 }
