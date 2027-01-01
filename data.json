@@ -1,5 +1,5 @@
 {
-  "updated_at_mel": "2027-01-01 12:22:51 AEDT",
+  "updated_at_mel": "2027-01-01 20:42:54 AEDT",
   "status": {
     "btc": "ok",
     "futures": "ok",
@@ -16,22 +16,22 @@
     "macro_events": "ok"
   },
   "btc": {
-    "price": 49150.0,
-    "change_24h": -4.4,
-    "volume_24h": 27170341305.0,
+    "price": 49483.0,
+    "change_24h": -2.61,
+    "volume_24h": 22861512120.12,
     "source": "coingecko"
   },
   "futures": {
-    "funding_rate": 1.5e-05,
-    "funding_rate_pct": 0.0015,
-    "open_interest_btc": 33741.7,
-    "open_interest_usd": 1659224257.03,
+    "funding_rate": 1.2e-05,
+    "funding_rate_pct": 0.0012,
+    "open_interest_btc": 34977.97,
+    "open_interest_usd": 1731475824.64,
     "oi_change_24h": null,
     "source": "okx",
-    "okx_funding_pct": 0.0015
+    "okx_funding_pct": 0.0012
   },
   "mempool": {
-    "count": 181017,
+    "count": 177720,
     "fastest_fee": 1,
     "half_hour_fee": 1,
     "economy_fee": 1
@@ -62,9 +62,9 @@
     "market_date": "12/30"
   },
   "coinbase_premium": {
-    "pct": -0.1478,
-    "cb_price": 49132.69,
-    "ref_price": 49205.4,
+    "pct": -0.1339,
+    "cb_price": 49461.57,
+    "ref_price": 49527.9,
     "ref_source": "okx",
     "history_7d": [
       {
@@ -93,7 +93,7 @@
       },
       {
         "date": "2027-01-01",
-        "pct": -0.1478
+        "pct": -0.1339
       }
     ]
   },
@@ -158,7 +158,7 @@
         "total_m": 0.0,
         "pending": false,
         "missing_count": 0,
-        "dash_count": 9,
+        "dash_count": 7,
         "ibit_pending": false,
         "pending_note": null
       }
@@ -168,7 +168,7 @@
       "total_m": 0.0,
       "pending": false,
       "missing_count": 0,
-      "dash_count": 9,
+      "dash_count": 7,
       "ibit_pending": false,
       "pending_note": null
     }
@@ -236,20 +236,10 @@
     }
   ],
   "oi_total": {
-    "usd": 32356962207.08,
-    "change_24h": -5.22,
+    "usd": 31196924726.37,
+    "change_24h": -9.38,
     "count": 33,
     "history": [
-      {
-        "t": 1798624309,
-        "usd": 32647609714.15,
-        "count": 33
-      },
-      {
-        "t": 1798640186,
-        "usd": 30938288187.4,
-        "count": 33
-      },
       {
         "t": 1798673564,
         "usd": 32436056387.27,
@@ -278,6 +268,11 @@
       {
         "t": 1798766572,
         "usd": 32356962207.08,
+        "count": 33
+      },
+      {
+        "t": 1798796576,
+        "usd": 31196924726.37,
         "count": 33
       }
     ],
@@ -348,9 +343,9 @@
     {
       "date": "2027-01-01",
       "label": "01-01",
-      "btc_price": 49150.0,
-      "oi_usd_b": 32.36,
-      "funding_pct": 0.0015
+      "btc_price": 49483.0,
+      "oi_usd_b": 31.2,
+      "funding_pct": 0.0012
     }
   ]
 }
